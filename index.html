@@ -7,7 +7,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Dancing+Script:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --gold: #f5c518;
+      --gold: #d4af37;
+      --gold-soft: #e6c667;
+      --moss: #4a6741; /* Xanh rêu nguyên chất */
       --green: #166534;
       --green-light: #22c55e;
       --text-dark: #0f172a;
@@ -20,14 +22,13 @@
       color: var(--text-dark);
       min-height: 100vh;
       overflow: hidden;
-      /* Nền trắng - xanh lá dùng chung cho TẤT CẢ các màn */
       background: linear-gradient(145deg, #ffffff 0%, #f0fdf4 55%, #dcfce7 100%);
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    /* === MÀN 0: ẢNH EM BÉ / BÌA MỞ ĐẦU (CHẠM/HOVER ĐỂ MỞ THIỆP) === */
+    /* === MÀN 0: ẢNH XOAY TRÒN + VIỀN XANH RÊU ĐƠN SẮC === */
     .intro-cover {
       position: fixed;
       inset: 0;
@@ -54,22 +55,21 @@
       height: min(64vw, 250px);
       border-radius: 50%;
       padding: 8px;
-      background: linear-gradient(135deg, #166534, #f5c518, #22c55e);
-      box-shadow: 0 18px 45px rgba(22, 101, 52, 0.25);
+      background: var(--moss); /* Màu xanh rêu thuần, không pha trộn */
+      box-shadow: 0 18px 40px rgba(74, 103, 65, 0.28);
       cursor: pointer;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
-      animation: gentleFloat 3.2s ease-in-out infinite;
+      transition: transform 0.35s ease;
+      animation: spinSlow 14s linear infinite;
     }
 
-    @keyframes gentleFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
     .intro-photo-wrap:hover {
-      transform: scale(1.08);
-      box-shadow: 0 24px 60px rgba(245, 197, 24, 0.45);
       animation-play-state: paused;
+      transform: scale(1.05);
     }
 
     .intro-photo {
@@ -87,42 +87,25 @@
       font-size: clamp(1.6rem, 5vw, 2.2rem);
       color: #064e3b;
       letter-spacing: 1.5px;
-      margin-top: 22px;
+      margin-top: 24px;
       text-transform: uppercase;
     }
 
     .intro-sub {
       font-family: 'Dancing Script', cursive;
       font-size: 1.55rem;
-      color: #166534;
+      color: var(--moss);
       margin-top: 4px;
     }
 
-    .intro-hint {
-      margin-top: 16px;
-      font-size: 0.88rem;
-      color: #166534;
-      font-weight: 600;
-      padding: 8px 18px;
-      border-radius: 999px;
-      background: rgba(22, 101, 52, 0.08);
-      border: 1px dashed rgba(22, 101, 52, 0.4);
-      cursor: pointer;
-      transition: background 0.2s ease;
-    }
-
-    .intro-hint:hover {
-      background: rgba(22, 101, 52, 0.16);
-    }
-
-    /* === MÀN 1: THIỆP MỜI VIP (TÔNG TRẮNG - XANH LÁ) === */
+    /* === MÀN 1: THIỆP MỜI VIP (CÁC DÒNG GỌN 1 HÀNG) === */
     .ticket-view {
-      width: min(92vw, 720px);
+      width: min(94vw, 700px);
       background: linear-gradient(145deg, #ffffff 0%, #f0fdf4 55%, #dcfce7 100%);
       color: var(--text-dark);
       border: 3px solid var(--green);
       border-radius: 24px;
-      padding: 36px 28px;
+      padding: 32px 18px;
       box-shadow: 0 20px 55px rgba(22, 101, 52, 0.18);
       text-align: center;
       position: relative;
@@ -141,76 +124,88 @@
 
     .badge-cr7 {
       display: inline-block;
-      background: linear-gradient(90deg, #166534, #15803d);
+      background: #166534;
       color: #ffffff;
       font-weight: 800;
-      font-size: 0.74rem;
-      letter-spacing: 2px;
-      padding: 6px 16px;
+      font-size: 0.76rem;
+      letter-spacing: 1.5px;
+      padding: 7px 18px;
       border-radius: 999px;
       text-transform: uppercase;
       margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .badge-cr7 span {
+      display: block; /* Đưa CLASS OF 12A1 xuống dòng gọn đẹp */
+      font-size: 0.7rem;
+      opacity: 0.92;
     }
 
     .ticket-view h1 {
       font-family: 'Anton', sans-serif;
-      font-size: clamp(2rem, 5.5vw, 3.2rem);
-      letter-spacing: 2px;
+      font-size: clamp(1.85rem, 6.2vw, 3rem);
+      letter-spacing: 1.5px;
       text-transform: uppercase;
       margin-bottom: 8px;
       line-height: 1.1;
       color: #064e3b;
+      white-space: nowrap;
     }
 
     .ticket-view h1 span { color: var(--green-light); }
 
     .guest-invite {
-      font-size: 1.05rem;
+      font-size: 1rem;
       color: #334155;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       font-weight: 500;
+      white-space: nowrap;
     }
 
     .guest-invite strong {
       font-family: 'Dancing Script', cursive;
-      font-size: 2.1rem;
+      font-size: 2rem;
       color: #166534;
       margin-left: 6px;
     }
 
     .ticket-meta {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
       background: rgba(22, 101, 52, 0.07);
       border: 1px solid rgba(22, 101, 52, 0.2);
       border-radius: 16px;
-      padding: 16px 20px;
-      margin-bottom: 26px;
+      padding: 16px 14px;
+      margin-bottom: 24px;
       text-align: left;
-      font-size: 0.92rem;
+      font-size: clamp(0.75rem, 3.1vw, 0.92rem);
       color: #1e293b;
     }
 
+    .ticket-meta div {
+      white-space: nowrap; /* Ép mỗi nội dung nằm trên 1 dòng */
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .ticket-meta div strong {
-      display: block;
-      font-size: 0.72rem;
       color: #166534;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 3px;
+      margin-right: 4px;
     }
 
     .enter-btn {
       background: linear-gradient(135deg, #16a34a, #166534);
       color: #ffffff;
       font-weight: 800;
-      font-size: 0.95rem;
-      padding: 14px 32px;
+      font-size: clamp(0.84rem, 3.5vw, 0.95rem);
+      padding: 13px 26px;
       border-radius: 999px;
       border: none;
       cursor: pointer;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
+      white-space: nowrap; /* Không xuống dòng nút bấm */
       box-shadow: 0 10px 25px rgba(22, 101, 52, 0.3);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
@@ -220,7 +215,7 @@
       box-shadow: 0 12px 32px rgba(22, 101, 52, 0.45);
     }
 
-    /* === MÀN 2: QUẢ BÓNG VÀNG Ở GIỮA + LỜI CHÚC TRÔI LÊN XUỐNG === */
+    /* === MÀN 2: QUẢ BÓNG 2 MÀU VÀNG ÁNH KIM - ĐEN & LỜI CHÚC === */
     .wish-stage {
       position: fixed;
       inset: 0;
@@ -254,7 +249,7 @@
       padding: 12px 16px;
       border-radius: 16px;
       background: rgba(255, 255, 255, 0.92);
-      border: 1.5px solid #eab308;
+      border: 1.5px solid #c9a227;
       backdrop-filter: blur(8px);
       box-shadow: 0 10px 24px rgba(22, 101, 52, 0.12);
       pointer-events: auto;
@@ -284,7 +279,7 @@
     .wish-bubble-sign {
       font-family: 'Dancing Script', cursive;
       font-size: 1.25rem;
-      color: #b45309;
+      color: #9a7b1c;
       text-align: right;
     }
 
@@ -302,56 +297,71 @@
       100% { transform: translateY(112vh); opacity: 0; }
     }
 
-    /* QUẢ BÓNG VÀNG TRẮNG ÁNH KIM */
+    /* QUẢ BÓNG 2 MÀU: VÀNG ÁNH KIM DỊU & ĐEN CỔ ĐIỂN */
     .center-ball {
       position: relative;
-      width: min(62vw, 310px);
-      height: min(62vw, 310px);
+      width: min(64vw, 310px);
+      height: min(64vw, 310px);
       border-radius: 50%;
       z-index: 5;
+      /* Nền vàng ánh kim dịu mắt + các múi ngũ giác đen như bóng trắng-đen truyền thống */
       background:
-        radial-gradient(circle at 30% 25%, #ffffff 0%, #fef9c3 28%, #facc15 58%, #ca8a04 82%, #713f12 100%);
+        radial-gradient(circle at 30% 25%, rgba(255, 250, 220, 0.45), rgba(0, 0, 0, 0.25) 75%),
+        conic-gradient(from 0deg, #1c1917 0deg 32deg, #c9a84c 32deg 72deg, #1c1917 72deg 104deg, #c9a84c 104deg 144deg, #1c1917 144deg 176deg, #c9a84c 176deg 216deg, #1c1917 216deg 248deg, #c9a84c 248deg 288deg, #1c1917 288deg 320deg, #c9a84c 320deg 360deg);
       box-shadow:
-        0 0 65px rgba(250, 204, 21, 0.45),
-        0 25px 50px rgba(22, 101, 52, 0.22),
-        inset -22px -28px 50px rgba(113, 63, 18, 0.45);
+        0 20px 50px rgba(22, 101, 52, 0.22),
+        inset -18px -24px 45px rgba(0, 0, 0, 0.45);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 24px;
-      border: 3px solid rgba(254, 240, 138, 0.9);
+      border: 3px solid #292524;
       animation: ballBreath 4s ease-in-out infinite;
     }
 
-    @keyframes ballBreath {
-      0%, 100% { transform: scale(1) rotate(0deg); }
-      50% { transform: scale(1.04) rotate(2deg); }
+    /* Múi tròn vàng ánh kim dịu ở tâm để chữ nổi bật, dễ đọc */
+    .center-ball-inner {
+      width: 68%;
+      height: 68%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #e7cf82 0%, #cfb056 58%, #a6852f 100%);
+      border: 3px solid #1c1917;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      box-shadow: inset 0 4px 14px rgba(0, 0, 0, 0.25);
     }
 
-    .center-ball-num {
-      font-family: 'Anton', sans-serif;
-      font-size: clamp(3.5rem, 11vw, 5.2rem);
-      color: #422006;
-      line-height: 0.95;
-      text-shadow: 0 2px 12px rgba(255, 255, 255, 0.8);
+    @keyframes ballBreath {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
     }
 
     .center-ball-name {
       font-family: 'Anton', sans-serif;
-      font-size: 1.25rem;
+      font-size: clamp(1.15rem, 4vw, 1.45rem);
       letter-spacing: 1.5px;
-      color: #422006;
+      color: #1c1917;
       text-transform: uppercase;
-      margin-top: 4px;
+      line-height: 1.1;
+    }
+
+    .center-ball-num {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(3rem, 10vw, 4.4rem);
+      color: #1c1917;
+      line-height: 0.95;
+      margin: 2px 0;
     }
 
     .center-ball-sub {
       font-family: 'Dancing Script', cursive;
-      font-size: 1.35rem;
-      color: #713f12;
-      margin-top: 2px;
+      font-size: clamp(1.15rem, 3.8vw, 1.35rem);
+      color: #292524;
+      line-height: 1.1;
     }
 
     /* Thanh nút gọn gàng phía dưới */
@@ -383,8 +393,8 @@
     }
 
     .dock-btn.primary {
-      background: linear-gradient(135deg, #facc15, #eab308);
-      color: #422006;
+      background: linear-gradient(135deg, #d4af37, #b89328);
+      color: #1c1917;
       border: none;
       font-weight: 800;
     }
@@ -451,7 +461,6 @@
     }
 
     @media (max-width: 600px) {
-      .ticket-meta { grid-template-columns: 1fr; }
       .wish-bubble { max-width: 185px; padding: 10px 12px; }
     }
   </style>
@@ -461,31 +470,31 @@
   <!-- FILE NHẠC NỀN -->
   <audio id="bgMusic" loop preload="auto"><source src="./nhac-nen.mp3" type="audio/mpeg"></audio>
 
-  <!-- MÀN 0: ẢNH MỞ ĐẦU (CHẠM HOẶC RÊ CHUỘT ĐỂ MỞ THIỆP) -->
+  <!-- MÀN 0: ẢNH XOAY TRÒN (CHẠM VÀO LÀ MỞ THIỆP, KHÔNG CẦN DÒNG GỢI Ý) -->
   <section class="intro-cover" id="introCover">
-    <div class="intro-photo-wrap" onclick="openTicket()" onmouseenter="hoverOpenTicket()">
-      <!-- THAY './anh-em-trai.jpg' BẰNG TÊN FILE ẢNH THẬT CỦA EM BẠN TRÊN GITHUB -->
+    <div class="intro-photo-wrap" onclick="openTicket()">
       <img class="intro-photo" src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=500&q=80" alt="Anh Khoa">
     </div>
     <div class="intro-title">Anh Khoa • 12A1</div>
-    
     <div class="intro-sub">Hành trình mới bắt đầu</div>
-    <button class="intro-hint" onclick="openTicket()">Chạm vào ảnh để mở thiệp mời ⚽</button>
   </section>
 
   <!-- MÀN 1: THIỆP MỜI VIP (TRẮNG - XANH LÁ) -->
   <section class="ticket-view" id="ticketView">
-    <div class="badge-cr7">⚽ ANH KHOA EDITION • CLASS OF 12A1</div>
+    <div class="badge-cr7">
+      ⚽ ANH KHOA EDITION
+      <span>CLASS OF 12A1</span>
+    </div>
     <h1>THIỆP MỜI <span>LỄ TỐT NGHIỆP</span></h1>
     <div class="guest-invite">
       Trân trọng kính mời: <strong id="guestNameDisplay">bạn</strong>
     </div>
 
     <div class="ticket-meta">
-      <div>📅 Ngày thi đấu: Thứ 6, 01/01/2027</div>
-      <div>⏰ Giờ bóng lăn: 09:30 Sáng</div>
-      <div>🏟️ Sân vận động: Trường THPT Tạ Uyên</div>
-      <div>👕 Dress code: Áo phông trắng / Quần vải tối màu, đi giày, giữ ấm</div>
+      <div><strong>📅 Ngày thi đấu:</strong> Thứ 6, 01/01/2027</div>
+      <div><strong>⏰ Giờ bóng lăn:</strong> 09:30 Sáng</div>
+      <div><strong>🏟️ Sân vận động:</strong> Trường THPT Tạ Uyên</div>
+      <div><strong>👕 Dress code:</strong> Áo trắng, quần tối màu, giữ ấm</div>
     </div>
 
     <button class="enter-btn" onclick="openWishStage()">
@@ -493,14 +502,16 @@
     </button>
   </section>
 
-  <!-- MÀN 2: QUẢ BÓNG VÀNG Ở GIỮA & LỜI CHÚC TRÔI LÊN XUỐNG -->
+  <!-- MÀN 2: QUẢ BÓNG 2 MÀU VÀNG ÁNH KIM - ĐEN & LỜI CHÚC TRÔI LÊN XUỐNG -->
   <section class="wish-stage" id="wishStage">
     <div class="floating-layer" id="floatingLayer"></div>
 
     <div class="center-ball">
-      <div class="center-ball-num">07</div>
-      <div class="center-ball-name">Anh Khoa</div>
-      <div class="center-ball-sub">Class of 12A1</div>
+      <div class="center-ball-inner">
+        <div class="center-ball-name">Anh Khoa</div>
+        <div class="center-ball-num">07</div>
+        <div class="center-ball-sub">Class of 12A1</div>
+      </div>
     </div>
 
     <div class="bottom-dock">
@@ -517,7 +528,7 @@
       <button class="modal-close" onclick="closeModal('wishModal')">&times;</button>
       <div style="font-size:0.75rem; color:#166534; font-weight:700; letter-spacing:2px; text-transform:uppercase;">Lưu bút kỷ niệm</div>
       <p id="modalWishText" style="font-size:1.15rem; margin:16px 0; line-height:1.55; color:#1e293b;"></p>
-      <div id="modalWishSign" style="font-family:'Dancing Script',cursive; font-size:2rem; color:#b45309;"></div>
+      <div id="modalWishSign" style="font-family:'Dancing Script',cursive; font-size:2rem; color:#9a7b1c;"></div>
     </div>
   </div>
 
@@ -585,12 +596,6 @@
           musicBtn.textContent = '🔊 Nhạc';
         }).catch(() => {});
       }
-    }
-
-    // Hỗ trợ rê chuột trên máy tính mở nhẹ nhàng sau 0.6s
-    let hoverTimer;
-    function hoverOpenTicket() {
-      hoverTimer = setTimeout(() => openTicket(), 600);
     }
 
     function openWishStage() {
@@ -680,4 +685,3 @@
     }
   </script>
 </body>
-</html>
